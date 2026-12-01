@@ -1,13 +1,15 @@
-# Extract text from a pdf
+# Extract text from a PDF
 
 [![Latest version on crates.io](https://img.shields.io/crates/v/spatie-pdf-to-text.svg?style=flat-square)](https://crates.io/crates/spatie-pdf-to-text)
 [![Tests](https://img.shields.io/github/actions/workflow/status/spatie/pdf-to-text-rust/ci.yml?branch=main&style=flat-square)](https://github.com/spatie/pdf-to-text-rust/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](https://github.com/spatie/pdf-to-text-rust/blob/main/LICENSE.md)
 [![Total downloads](https://img.shields.io/crates/d/spatie-pdf-to-text.svg?style=flat-square)](https://crates.io/crates/spatie-pdf-to-text)
 
-This package provides a class to extract text from a pdf, using the installed
-Poppler or Xpdf `pdftotext` program. It is a Rust port of
-[spatie/pdf-to-text](https://github.com/spatie/pdf-to-text).
+Extract text using the installed Poppler or Xpdf `pdftotext` program.
+
+- Extract UTF-8 text or raw bytes in another encoding.
+- Select pages, preserve layout, and open password-protected files.
+- Reuse a configured converter with a timeout and native process customization.
 
 ## Support us
 
@@ -33,7 +35,7 @@ cargo add spatie-pdf-to-text
 
 ## Usage
 
-Extracting text from a pdf is easy.
+Use `get_text` for extraction with default settings:
 
 ```rust
 # fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -46,8 +48,11 @@ let text = Pdf::get_text("book.pdf")?;
 # }
 ```
 
-See the [documentation](https://spatie.be/docs/pdf-to-text-rust/v1/introduction)
-for custom binary paths, options, passwords, timeouts and process customization.
+## Documentation
+
+- [Installation and setup](https://spatie.be/docs/pdf-to-text-rust/v1/installation-and-setup)
+- [Extracting text and configuring options](https://spatie.be/docs/pdf-to-text-rust/v1/usage)
+- [Testing](https://spatie.be/docs/pdf-to-text-rust/v1/testing)
 
 ## Testing
 
@@ -75,6 +80,7 @@ Report vulnerabilities privately using the instructions in [SECURITY.md](https:/
 ## Credits
 
 - [Freek Van der Herten](https://github.com/freekmurze)
+- [Original PHP package](https://github.com/spatie/pdf-to-text)
 - [All contributors](https://github.com/spatie/pdf-to-text-rust/graphs/contributors)
 
 ## License

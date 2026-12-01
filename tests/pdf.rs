@@ -207,3 +207,35 @@ fn exposes_bytes_for_non_utf8_output() {
         Err(Error::InvalidUtf8(_))
     ));
 }
+
+#[test]
+fn trims_edges_without_removing_interior_whitespace() {
+    let pdf = Pdf::with_binary(python())
+        .set_pdf(fixture("dummy.pdf"))
+        .unwrap();
+    for (input, expected) in [
+        ("", ""),
+        (" \t\n\r\0\u{b}\u{c}", ""),
+        ("A", "A"),
+        (" \tA\nB\u{c}C\0\r", "A\nB\u{c}C"),
+        ("\u{a0}A\u{a0}", "\u{a0}A\u{a0}"),
+    ] {
+        let hex = input
+            .as_bytes()
+            .iter()
+            .map(|byte| format!("{byte:02x}"))
+            .collect::<String>();
+        let text = pdf
+            .text_with(|command| {
+                *command = Command::new(python());
+                command
+                    .args([
+                        "-c",
+                        "import sys; sys.stdout.buffer.write(bytes.fromhex(sys.argv[1]))",
+                    ])
+                    .arg(&hex);
+            })
+            .unwrap();
+        assert_eq!(text, expected, "input: {input:?}");
+    }
+}

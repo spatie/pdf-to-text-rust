@@ -3,7 +3,13 @@ title: Usage
 weight: 4
 ---
 
-Extracting text from a pdf is easy.
+- [Extract text](#extract-text)
+- [Choose a binary](#choose-a-binary)
+- [Configure options and passwords](#configure-options-and-passwords)
+- [Set timeouts and customize the process](#timeouts-and-process-customization)
+- [Handle output and errors](#output-and-errors)
+
+## Extract text
 
 ```rust
 # fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -29,6 +35,8 @@ println!("{}", Pdf::get_text("book.pdf")?);
 # }
 ```
 
+## Choose a binary
+
 By default the package searches common Linux, Homebrew,
 MacPorts and Windows Xpdf locations, then PATH. If the binary is located elsewhere,
 pass its path to `with_binary`:
@@ -52,8 +60,9 @@ let text = Pdf::with_binary(binary)
 such as `pdftotext`. On Windows it can be a path containing spaces, such as
 `C:\Program Files\xpdf-tools-win\bin64\pdftotext.exe`. Do not add shell quotes.
 
-Sometimes you may want to use [pdftotext options](https://linux.die.net/man/1/pdftotext).
-To do so you can set them up using the `set_options` method.
+## Configure options and passwords
+
+Pass [pdftotext options](https://linux.die.net/man/1/pdftotext) to `set_options`:
 
 ```rust
 # fn main() -> Result<(), Box<dyn std::error::Error>> {
