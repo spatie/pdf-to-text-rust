@@ -98,7 +98,7 @@ dependencies = [
 
 [[package]]
 name = "spatie-pdf-to-text"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "tempfile",
  "thiserror",
